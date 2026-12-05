@@ -19,7 +19,8 @@ export async function findProducts() {
 
 export async function createProduct(product: DocumentProduct) {
   const productsCollection = await getProductsCollection();
-  productsCollection.insertOne(product);
+  const result = await productsCollection.insertOne(product);
+  return { ...product, _id: result.insertedId };
 }
 
 export async function updateProduct(product: UpdateProduct) {
